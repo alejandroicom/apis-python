@@ -4,7 +4,6 @@ import os
 import requests
 
 
-
 log = logging.getLogger(__name__)
 
 load_dotenv()
@@ -82,7 +81,11 @@ def many2one_a_columnas(df, columna, prefijo):
 
     """Convierte una columna many2one en 2 columnas con el prefijo dado."""
     df = df.copy()
-    df[f"{prefijo}_id"] = df[columna].apply(lambda x: x[0] if isinstance(x, list) else None)
+    df[f"{prefijo}_id"] = df[columna].apply(lambda x: x[0] if isinstance(x, list) else None).astype("Int64")
     df[prefijo] = df[columna].apply(lambda x: x[1] if isinstance(x, list) else None)
     df = df.drop(columns=columna)
     return df
+
+
+
+
